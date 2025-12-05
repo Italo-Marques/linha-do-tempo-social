@@ -1,0 +1,31 @@
+/* Estilos customizados para a barra de rolagem e alguns detalhes de layout */
+
+/* Estilos de fundo e fonte (base do body) */
+body {
+    background-color: #F7F9F9; /* Fundo cinza claro */
+    font-family: 'Inter', sans-serif;
+}
+
+/* Ocultar barra de rolagem, mas permitir rolagem (para um visual mais limpo em alguns navegadores) */
+.hide-scrollbar::-webkit-scrollbar {
+    display: none;
+}
+.hide-scrollbar {
+    -ms-overflow-style: none;  /* IE and Edge */
+    scrollbar-width: none;  /* Firefox */
+}
+
+/* Estilo para a imagem de avatar */
+.avatar {
+    width: 48px;
+    height: 48px;
+    min-width: 48px;
+}
+
+/* Estilo para a imagem de capa do perfil (mantido, embora não esteja em uso no index.html atual) */
+.profile-cover {
+    height: 180px;
+    background-image: url('https://placehold.co/1200x300/3B82F6/FFFFFF?text=Capa+do+Perfil');
+    background-size: cover;
+    background-position: center;
+}

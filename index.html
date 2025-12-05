@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Linha do Tempo Social</title>
+    <!-- Carrega o Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Configuração do Tailwind CSS (mantida no HTML para fácil configuração) -->
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        'primary-blue': '#1DA1F2',
+                        'secondary-gray': '#F7F9F9',
+                        'text-dark': '#14171A',
+                        'border-light': '#EBEEF0',
+                    },
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                    },
+                }
+            }
+        }
+    </script>
+    <!-- Liga com o arquivo CSS customizado -->
+    <link rel="stylesheet" href="style.css">
+</head>
+<body class="hide-scrollbar">
+
+    <!-- Container Principal do Layout -->
+    <div class="flex justify-center min-h-screen">
+        
+        <!-- Conteúdo Principal - Coluna Central da Timeline -->
+        <main class="w-full md:max-w-xl lg:max-w-2xl bg-white border-l border-r border-border-light shadow-lg">
+
+            <!-- Cabeçalho Fixo (Para rolagens) -->
+            <header class="sticky top-0 bg-white/95 backdrop-blur-sm p-4 border-b border-border-light z-10">
+                <h1 class="text-xl font-bold text-text-dark">Linha do Tempo</h1>
+            </header>
+
+            <!-- Card para Criação de Nova Postagem (Simulação) -->
+            <section class="p-4 border-b border-border-light">
+                <div class="flex items-start space-x-3">
+                    <img class="avatar rounded-full object-cover" src="https://placehold.co/48x48/1DA1F2/FFFFFF?text=Eu" alt="[Image of User Avatar]">
+                    <textarea id="postInput" class="w-full text-lg text-text-dark placeholder-gray-400 p-2 focus:outline-none resize-none" rows="2" placeholder="O que está acontecendo?"></textarea>
+                </div>
+                <div class="flex justify-end pt-2">
+                    <button id="postButton" class="bg-primary-blue hover:bg-blue-600 text-white font-semibold py-2 px-4 rounded-full transition duration-150 ease-in-out shadow-md">
+                        Publicar
+                    </button>
+                </div>
+            </section>
+
+            <!-- Área de Postagens (Posts) -->
+            <div id="timeline-posts">
+                <!-- As postagens serão injetadas aqui pelo JavaScript -->
+            </div>
+            
+            <!-- Indicador de Fim da Linha do Tempo -->
+            <div class="p-8 text-center text-gray-500 text-sm">
+                Fim das postagens
+            </div>
+        </main>
+
+        <!-- Sidebar Lateral Direita (Apenas em telas grandes) -->
+        <aside class="hidden lg:block w-72 xl:w-80 ml-8 py-4 sticky top-0 h-full">
+            <div class="space-y-4">
+                
+                <!-- Card de Tendências (Trends) -->
+                <div class="bg-secondary-gray p-4 rounded-xl">
+                    <h2 class="text-lg font-bold text-text-dark mb-3">Tendências para você</h2>
+                    <ul class="space-y-2">
+                        <li>
+                            <p class="text-sm font-semibold text-text-dark">#IAnoBrasil</p>
+                            <span class="text-xs text-gray-500">2.5K Posts</span>
+                        </li>
+                        <li>
+                            <p class="text-sm font-semibold text-text-dark">Futebol Americano</p>
+                            <span class="text-xs text-gray-500">1.2K Posts sobre o jogo de ontem</span>
+                        </li>
+                        <li>
+                            <p class="text-sm font-semibold text-text-dark">#DesenvolvimentoWeb</p>
+                            <span class="text-xs text-gray-500">890 Posts</span>
+                        </li>
+                    </ul>
+                </div>
+
+                <!-- Card de Perfil Sugerido -->
+                <div class="bg-secondary-gray p-4 rounded-xl">
+                    <h2 class="text-lg font-bold text-text-dark mb-3">Quem Seguir</h2>
+                    <div class="flex items-center justify-between space-x-2 mt-2">
+                        <div class="flex items-center space-x-2">
+                            <img class="w-10 h-10 rounded-full object-cover" src="https://placehold.co/40x40/3B82F6/FFFFFF?text=PF" alt="">
+                            <div>
+                                <p class="text-sm font-bold text-text-dark">Tech Insights</p>
+                                <p class="text-xs text-gray-500">@tech_br</p>
+                            </div>
+                        </div>
+                        <button class="bg-text-dark hover:bg-gray-700 text-white text-xs font-semibold py-1 px-3 rounded-full transition duration-150">
+                            Seguir
+                        </button>
+                    </div>
+                </div>
+
+            </div>
+        </aside>
+
+    </div>
+
+    <!-- Liga com o arquivo JavaScript -->
+    <script src="script.js"></script>
+
+</body>
+</html>
